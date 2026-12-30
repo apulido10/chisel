@@ -2,26 +2,18 @@ import type { Day } from './day';
 
 const STORAGE_KEY = 'chisel.days';
 
-type KeyValueStore = {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-};
-
-function readAllDays(store: KeyValueStore): Record<string, Day> {
-  const saved = store.getItem(STORAGE_KEY);
+function readAllDays(): Record<string, Day> {
+  const saved = localStorage.getItem(STORAGE_KEY);
   return saved ? JSON.parse(saved) : {};
 }
 
-export function saveDay(day: Day, store: KeyValueStore = localStorage): void {
-  const days = readAllDays(store);
+export function saveDay(day: Day): void {
+  const days = readAllDays();
   days[day.date] = day;
-  store.setItem(STORAGE_KEY, JSON.stringify(days));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(days));
 }
 
-export function loadDay(
-  date: string,
-  store: KeyValueStore = localStorage,
-): Day | null {
-  const days = readAllDays(store);
+export function loadDay(date: string): Day | null {
+  const days = readAllDays();
   return days[date] ?? null;
 }
